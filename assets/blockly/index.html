@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>rndmfg — Blockly (Python generator)</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/bootloader.js"></script>
+  <script src="./js/index.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/brands.min.css"
+    integrity="sha512-WxpJXPm/Is1a/dzEdhdaoajpgizHQimaLGL/QqUIAjIihlQqlPQb1V9vkGs9+VzXD7rgI6O+UsSKl4u5K36Ydw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Bootloader: CDN in Expo dev (web & device), local .bundle in production/offline -->
+
+
+
+</head>
+
+<body>
+  <div class="app">
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="bot"><img src="./logo.png" alt="weblogo"></div>
+        <div style="font-size:24px" class="logo-text">rndmfg</div>
+      </div>
+      <div class="btns">
+        <button class="btn-circle play" id="btnRun" title="Run ▶"><i class="fa-solid fa-copy"></i></button>
+        <button class="btn-circle save" id="btnSave" title="Save"><i class="fa-solid fa-download"></i></button>
+        <button class="btn-circle fwd" id="btnLoad" title="Load"><i class="fa-brands fa-openid"></i></button>
+        <button class="btn-circle back" id="btnClear" title="Clear"><i class="fa-solid fa-broom"></i></button>
+      </div>
+    </div>
+
+    <!-- Left rail -->
+    <aside class="rail">
+      <div class="pill motion">Motion</div>
+      <div class="pill idea">Ideas</div>
+      <div class="pill search">Search</div>
+      <div class="pill brain">Brain</div>
+    </aside>
+
+    <!-- Main -->
+    <section class="main">
+      <div class="workspace">
+        <div id="blocklyDiv"></div>
+      </div>
+      <div class="code">
+        <header><strong>Python (generated)</strong><small id="status">ready</small></header>
+        <pre id="pyOut"># drag & drop blocks to generate Python…</pre>
+      </div>
+    </section>
+  </div>
+
+  <!-- TOOLBOX (uses your logic groups) -->
+  <xml id="toolbox" style="display:none">
+    <category name="Digitalout" categorystyle="move_cat">
+      <block type="do_onoff"></block>
+      <block type="do_dc_motor"></block>
+      <block type="do_servo"></block>
+    </category>
+    <category name="Delay" categorystyle="control_cat">
+      <block type="ctl_delay"></block>
+    </category>
+    <category name="Loop" categorystyle="control_cat">
+      <block type="lp_while"></block>
+      <block type="lp_break"></block>
+      <block type="lp_repeat_count"></block>
+      <block type="lp_label"></block>
+    </category>
+    <category name="Digitalin" categorystyle="led_cat">
+      <block type="din_if_else"></block>
+      <block type="din_ir"></block>
+      <block type="din_sound"></block>
+      <block type="din_metal"></block>
+      <block type="din_read"></block>
+    </category>
+    <sep></sep>
+    <category name="Logic" colour="#60C1B2">
+      <block type="logic_compare"></block>
+      <block type="logic_operation"></block>
+      <block type="logic_boolean"></block>
+    </category>
+    <category name="Maths" colour="#6FA6FF">
+      <block type="math_number">
+        <field name="NUM">1</field>
+      </block>
+    </category>
+    <category name="Function" custom="PROCEDURE" colour="#FFC83D"></category>
+    <category name="Variable" custom="VARIABLE" colour="#F49DB3"></category>
+  </xml>
+
+
+</body>
+
+</html>
